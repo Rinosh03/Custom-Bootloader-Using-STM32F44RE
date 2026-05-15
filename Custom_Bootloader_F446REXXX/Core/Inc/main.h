@@ -53,6 +53,8 @@ extern "C" {
 void Error_Handler(void);
 
 /* USER CODE BEGIN EFP */
+void bootloader_uart_read_pin(void);
+void bootloader_user_app(void);
 
 /* USER CODE END EFP */
 

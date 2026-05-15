@@ -60,8 +60,8 @@ all: main-build
 main-build: Custom_Bootloader_F446REXXX.elf secondary-outputs
 
 # Tool invocations
-Custom_Bootloader_F446REXXX.elf Custom_Bootloader_F446REXXX.map: $(OBJS) $(USER_OBJS) E:\GITHUB\Custom-Bootloader-Using-STM32F44RE\Custom_Bootloader_F446REXXX\STM32F446RETX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "Custom_Bootloader_F446REXXX.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"E:\GITHUB\Custom-Bootloader-Using-STM32F44RE\Custom_Bootloader_F446REXXX\STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Custom_Bootloader_F446REXXX.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Custom_Bootloader_F446REXXX.elf Custom_Bootloader_F446REXXX.map: $(OBJS) $(USER_OBJS) E:\GITHUB\Custom-Bootloader-Using-STM32F44RE\Custom-Bootloader-Using-STM32F44RE\Custom_Bootloader_F446REXXX\STM32F446RETX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "Custom_Bootloader_F446REXXX.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"E:\GITHUB\Custom-Bootloader-Using-STM32F44RE\Custom-Bootloader-Using-STM32F44RE\Custom_Bootloader_F446REXXX\STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Custom_Bootloader_F446REXXX.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

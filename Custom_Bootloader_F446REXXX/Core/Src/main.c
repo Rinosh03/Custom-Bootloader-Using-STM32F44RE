@@ -111,16 +111,19 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  while (1)
-  {
-	  //HAL_UART_Transmit(&huart2, (uint8_t*)user_data, sizeof(user_data), HAL_MAX_DELAY);
-	  uint32_t current_tick = HAL_GetTick();
-	  printmsg("Current_Tick = %d\r\n",current_tick);
-	  while(HAL_GetTick() <= current_tick + 500);
-    /* USER CODE END WHILE */
 
-    /* USER CODE BEGIN 3 */
+  // Checking whether if user button is pressed or not
+  if(HAL_GPIO_ReadPin(B1_GPIO_Port, B1_Pin) == GPIO_PIN_RESET)
+  {
+	  printmsg("User button pressed! Loading to Bootloader Now.... \r\n");
+	  bootloader_uart_read_pin();
   }
+  else
+  {
+	  printmsg("User button not pressed, loading user application now.... \r\n");
+	  bootloader_user_app();
+  }
+
   /* USER CODE END 3 */
 }
 
@@ -312,6 +315,16 @@ void printmsg(char *format,...)
 	vsprintf(buffer,format,args);
 	HAL_UART_Transmit(D_UART,(uint8_t *)buffer, strlen(buffer), HAL_MAX_DELAY);
 	va_end(args);
+}
+
+void bootloader_uart_read_pin(void)
+{
+
+}
+
+void bootloader_user_app(void)
+{
+
 }
 
 
